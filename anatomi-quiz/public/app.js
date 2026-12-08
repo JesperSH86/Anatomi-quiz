@@ -123,6 +123,7 @@
     else if (state.phase==='grading') renderGradingHost(state);
     else if (state.phase==='review') renderReviewHost(state);
     else renderFinishedHost(state);
+    root.insertAdjacentHTML('beforeend', `<div class="top-actions">${state.phase!=='lobby'&&state.phase!=='finished'?button('Opret nyt spil','secondary','data-action="reset-host"'):''} ${button('Genstart quiz','secondary','data-action="restart"')}</div>`);
   }
   function renderJoin() {
     setStatus('ELEV · TILSLUT');
@@ -235,9 +236,10 @@
       return;
     }
     if(name==='reset-host') {
-      if(latest && latest.phase!=='finished' && !confirm('Opret et nyt spil? Det gamle spil kan ikke styres fra denne browser bagefter.'))return;
+      if(latest && !confirm('Opret et nyt spil? Det gamle spil kan ikke styres fra denne browser bagefter.'))return;
       localStorage.removeItem(hostKey);currentCode='';hostToken='';latest=null;signature='';renderCreateHost();return;
     }
+    if(name==='restart' && !confirm('Genstart quizzen? Alle svar og point slettes. Hold og spilkode beholdes.'))return;
     if(busy)return;busy=true;el.disabled=true;
     try{
       const suffix=name==='grade'?'grade':name;
