@@ -130,6 +130,12 @@ app.post('/api/game/:code/answer', (req,res)=>{
   t.answers[s.index]={text,wager,receivedAt:Date.now()};
   return res.json({ok:true});
 });
+app.post('/api/game/:code/restart', (req,res)=>{
+  const s=hostFor(req,res); if (!s) return;
+  for (const t of s.teams) { t.answers={}; t.grades={}; }
+  s.index=-1; s.phase='lobby'; s.deadline=null; s.createdAt=Date.now();
+  return res.json({ok:true});
+});
 app.post('/api/game/:code/start', (req,res)=>{
   const s=hostFor(req,res); if (!s) return;
   if (s.phase!=='lobby') return fail(res,409,'Spillet er allerede startet.');
